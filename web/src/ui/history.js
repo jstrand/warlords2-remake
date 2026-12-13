@@ -224,12 +224,12 @@ export function triumphs() {
     kit.popup(TRI);
     gfx.setColor(1, 1, 1);
     kit.centred(kit.font(1), kit.text(0x50, 0), 320, 64);
-    const button = G.screen.art_for(4), bshield = G.screen.art_for(38);
+    const button = G.screen.art_for(4), bshield = G.shieldImg;    // BSHIELD.PCK keyed on the green it sits on
     for (let i = 0; i < 8; i++) {
       const x = 128 + 48 * i;
       gfx.setColor(1, 1, 1);
       if (button) gfx.draw(button.image, gfx.newQuad(400, i === d.opp ? 40 : 0, 48, 40), x, 109);
-      if (bshield) gfx.draw(bshield.image, gfx.newQuad(i * 32, 0, 32, 36), x + 8, 111);
+      if (bshield) gfx.draw(bshield, gfx.newQuad(i * 32, 0, 32, 36), x + 8, 111);
     }
     const f = kit.font(2);
     const base = d.opp === me ? 0x51 : 0x56;

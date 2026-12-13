@@ -209,12 +209,11 @@ struct Triumphs : kit::Modal {
     gfx::setColor(1, 1, 1);
     kit::centred(kit::font(1), kit::text(0x50, 0), 320, 64);
     auto button = G.screen->artFor(4);
-    auto bshield = G.screen->artFor(38);
     for (int i = 0; i < 8; i++) {
       int x = 128 + 48 * i;
       gfx::setColor(1, 1, 1);
       if (button) gfx::draw(button->image, gfx::newQuad(400, i == opp ? 40 : 0, 48, 40), x, 109);
-      if (bshield) gfx::draw(bshield->image, gfx::newQuad(i * 32, 0, 32, 36), x + 8, 111);
+      gfx::draw(G.shieldImg, gfx::newQuad(i * 32, 0, 32, 36), x + 8, 111);  // BSHIELD.PCK keyed on the green it sits on
     }
     const Font& f = kit::font(2);
     int base = opp == me ? 0x51 : 0x56;

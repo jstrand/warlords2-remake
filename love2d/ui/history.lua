@@ -259,7 +259,7 @@ function M.triumphs()
     kit.popup(TRI)
     love.graphics.setColor(1, 1, 1)
     kit.centred(kit.font(1), kit.text(0x50, 0), 320, 64)
-    local button, bshield = G.screen.art_for(4), G.screen.art_for(38)
+    local button, bshield = G.screen.art_for(4), G.shieldImg  -- BSHIELD.PCK keyed on the green it sits on
     for i = 0, 7 do
       local x = 128 + 48 * i
       love.graphics.setColor(1, 1, 1)
@@ -268,8 +268,8 @@ function M.triumphs()
           love.graphics.newQuad(400, i == d.opp and 40 or 0, 48, 40, button.w, button.h), x, 109)
       end
       if bshield then
-        love.graphics.draw(bshield.image,
-          love.graphics.newQuad(i * 32, 0, 32, 36, bshield.w, bshield.h), x + 8, 111)
+        love.graphics.draw(bshield,
+          love.graphics.newQuad(i * 32, 0, 32, 36, bshield:getDimensions()), x + 8, 111)
       end
     end
     local f = kit.font(2)
