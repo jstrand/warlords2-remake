@@ -88,12 +88,13 @@ export function open(tx, ty) {
       gfx.setColor(1, 1, 1);
       gfx.draw(G.abits, gfx.newQuad(424, 11, 24, 11), bx + 144, by + 36);
       f.draw(fmt("%d", city.defence || 0), bx + 176, by + 33);
-      const bs = G.screen.art_for(38);
+      // BSHIELD.PCK keyed on the green it sits on, as the city screen draws it
+      const bs = G.shieldImg;
       g.map.sides.forEach((s, i) => {
         if (s.capital === city && bs) {
           for (const x of [bx + 16, bx + W - 56]) {
             gfx.setColor(1, 1, 1);
-            gfx.draw(bs.image, gfx.newQuad(i * 32, 36, 32, 23), x, by + 10);
+            gfx.draw(bs, gfx.newQuad(i * 32, 36, 32, 23), x, by + 10);
           }
         }
       });

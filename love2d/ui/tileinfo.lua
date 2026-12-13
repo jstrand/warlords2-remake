@@ -51,8 +51,6 @@ local function box(tx, ty)
   return cx - W / 2 - L.dialog.x, cy - math.floor(H / 2) - L.dialog.y
 end
 
-local function art(id) return kit.G.screen.art_for(id) end
-
 --- Show what is on (tx, ty); nil when the side has not seen it.
 function M.open(tx, ty)
   local G = kit.G
@@ -113,12 +111,13 @@ function M.open(tx, ty)
       love.graphics.setColor(1, 1, 1)
       love.graphics.draw(G.abits, love.graphics.newQuad(424, 11, 24, 11, aw, ah), bx + 144, by + 36)
       f.draw(("%d"):format(city.defence or 0), bx + 176, by + 33)
-      local bs = art(38)
+      -- BSHIELD.PCK keyed on the green it sits on, as the city screen draws it
+      local bs = G.shieldImg
       for i, s in ipairs(g.map.sides) do
         if s.capital == city and bs then
           for _, x in ipairs({ bx + 16, bx + W - 56 }) do
             love.graphics.setColor(1, 1, 1)
-            love.graphics.draw(bs.image, love.graphics.newQuad((i - 1) * 32, 36, 32, 23, bs.w, bs.h), x, by + 10)
+            love.graphics.draw(bs, love.graphics.newQuad((i - 1) * 32, 36, 32, 23, bs:getDimensions()), x, by + 10)
           end
         end
       end

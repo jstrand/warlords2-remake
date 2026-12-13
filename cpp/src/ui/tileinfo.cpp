@@ -99,12 +99,12 @@ void open(int tx, int ty) {
       gfx::setColor(1, 1, 1);
       gfx::draw(G.abits, gfx::newQuad(424, 11, 24, 11), bx + 144, by + 36);
       f.draw(w2::fmt("%d", city->defence), bx + 176, by + 33);
-      auto bs = G.screen->artFor(38);
+      // BSHIELD.PCK keyed on the green it sits on, as the city screen draws it
       for (int i = 0; i < 8; i++) {
-        if (G.g->map->sides[i].capital == city && bs) {
+        if (G.g->map->sides[i].capital == city) {
           for (int x : {bx + 16, bx + W - 56}) {
             gfx::setColor(1, 1, 1);
-            gfx::draw(bs->image, gfx::newQuad(i * 32, 36, 32, 23), x, by + 10);
+            gfx::draw(G.shieldImg, gfx::newQuad(i * 32, 36, 32, 23), x, by + 10);
           }
         }
       }
